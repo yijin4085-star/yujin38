@@ -1,0 +1,675 @@
+from pathlib import Path
+
+html = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="교육, 코칭, 행정 경험을 가진 정유진의 자기소개 웹페이지">
+  <title>정유진 | 자기소개</title>
+
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #ffffff;
+      --text: #242821;
+      --sub: #6d726a;
+      --main: #5f765f;
+      --main-dark: #405540;
+      --point: #c98768;
+      --line: #dfddd6;
+      --shadow: 0 18px 50px rgba(48, 58, 48, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 238, 0.95);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--main);
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .menu a:hover {
+      color: var(--main);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: #e7ece6;
+      color: var(--main-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--main);
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin-top: 24px;
+      color: var(--sub);
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .button.primary {
+      border-color: var(--main);
+      background: var(--main);
+      color: #ffffff;
+    }
+
+    .profile-box {
+      position: relative;
+      min-height: 490px;
+      border-radius: 220px 220px 28px 28px;
+      background: linear-gradient(145deg, #6e866f, #405540);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-box::before,
+    .profile-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .profile-box::before {
+      width: 220px;
+      height: 220px;
+      top: 35px;
+      left: 35px;
+    }
+
+    .profile-box::after {
+      width: 300px;
+      height: 300px;
+      right: -120px;
+      bottom: -80px;
+    }
+
+    .initials {
+      position: relative;
+      z-index: 1;
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 120px;
+      letter-spacing: -12px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .white-section {
+      background: var(--card);
+    }
+
+    .section-label {
+      color: var(--main);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.2;
+      letter-spacing: -2px;
+      margin-bottom: 42px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .quote {
+      padding: 34px;
+      border-radius: 26px;
+      background: var(--main);
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--sub);
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 10px 30px rgba(40, 50, 40, 0.05);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--sub);
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #edf1ec;
+      color: var(--main-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .year {
+      color: var(--main);
+      font-weight: 800;
+      padding-top: 22px;
+    }
+
+    .timeline-content {
+      padding: 22px 24px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 7px;
+    }
+
+    .timeline-content p {
+      color: var(--sub);
+      font-size: 15px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .contact-box {
+      padding: 60px;
+      border-radius: 30px;
+      background: var(--main-dark);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -2px;
+    }
+
+    .contact-box p {
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .contact-link {
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-box {
+        min-height: 420px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 28px, 1100px);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .year {
+        padding-top: 0;
+      }
+
+      .contact-box {
+        padding: 35px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">YUJIN<span>.</span></a>
+
+      <ul class="menu">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#experience">경험</a></li>
+        <li><a href="#career">경력</a></li>
+        <li><a href="#skills">역량</a></li>
+        <li><a href="#contact">연락</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">EDUCATION · COACHING · ADMINISTRATION</div>
+
+          <h1>
+            배움과 성장을
+            <span>연결하는 정유진</span>
+          </h1>
+
+          <p class="hero-text">
+            직업훈련 행정과 교육 운영 경험을 바탕으로,
+            사람이 안정적으로 배우고 성장할 수 있는 환경을 만듭니다.
+            현재는 코칭심리, 영어교육, AI 콘텐츠 제작을 공부하며
+            교육 분야의 전문성을 넓혀가고 있습니다.
+          </p>
+
+          <div class="buttons">
+            <a class="button primary" href="#about">자세히 보기</a>
+            <a class="button" href="#contact">연락하기</a>
+          </div>
+        </div>
+
+        <div class="profile-box" aria-label="정유진 프로필 이미지 영역">
+          <div class="initials">YJ</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-section" id="about">
+      <div class="container">
+        <div class="section-label">ABOUT ME</div>
+        <h2 class="section-title">
+          운영의 안정성과 사람의 성장을<br>
+          함께 생각합니다.
+        </h2>
+
+        <div class="about-grid">
+          <div class="quote">
+            복잡한 일은 체계적으로 정리하고,
+            사람의 가능성은 세심하게 발견합니다.
+          </div>
+
+          <div class="about-text">
+            <p>
+              저는 미용과 무대분장 분야에서 실무 경험을 시작해,
+              약 7년 동안 직업훈련기관에서 교육 운영과 행정 업무를 담당했습니다.
+            </p>
+
+            <p>
+              HRD-Net 행정, 훈련생 관리, 오리엔테이션,
+              평가와 심사 준비, 현장점검 대응 등
+              직업훈련기관 운영 전반을 경험했습니다.
+            </p>
+
+            <p>
+              이후 서울대학교 연구 관련 행정 업무를 경험하며
+              문서 관리와 사업 운영 역량을 넓혔습니다.
+              현재는 교육대학원에서 코칭심리를 공부하고 있으며,
+              영어교육과 AI 콘텐츠 제작 역량도 함께 발전시키고 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-label">EXPERIENCE</div>
+        <h2 class="section-title">주요 경험과 강점</h2>
+
+        <div class="cards">
+          <article class="card">
+            <h3>직업훈련 운영·행정</h3>
+            <p>
+              약 7년 동안 훈련과정 운영, HRD-Net 행정,
+              훈련생 출결 및 이수 관리, 오리엔테이션을 담당했습니다.
+            </p>
+            <span class="tag">교육 운영 실무</span>
+          </article>
+
+          <article class="card">
+            <h3>평가·심사 대응</h3>
+            <p>
+              이수자평가, 통합심사, 현장점검에 필요한 자료를 준비하고
+              운영 기준을 점검했습니다.
+            </p>
+            <span class="tag">운영 안정성</span>
+          </article>
+
+          <article class="card">
+            <h3>연구·사업 행정</h3>
+            <p>
+              서울대학교 연구 관련 행정 업무를 경험하며
+              문서, 일정, 사업 운영을 지원했습니다.
+            </p>
+            <span class="tag">문서 및 사업 관리</span>
+          </article>
+
+          <article class="card">
+            <h3>교육 콘텐츠 기획</h3>
+            <p>
+              유아·초등 교육, 진로, 심리, 그림책을 주제로
+              강의와 소셜미디어 콘텐츠를 기획하고 있습니다.
+            </p>
+            <span class="tag">AI 콘텐츠 활용</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-section" id="career">
+      <div class="container">
+        <div class="section-label">CAREER</div>
+        <h2 class="section-title">경력과 성장 과정</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="year">현재</div>
+            <div class="timeline-content">
+              <h3>교육·코칭·콘텐츠 역량 확장</h3>
+              <p>
+                교육대학원에서 코칭심리를 공부하고 있으며,
+                영어교육과 생성형 AI 활용 역량을 함께 쌓고 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="year">2025</div>
+            <div class="timeline-content">
+              <h3>서울대학교 연구행정</h3>
+              <p>
+                연구 관련 행정, 문서 관리, 일정과 사업 운영을 지원했습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="year">약 7년</div>
+            <div class="timeline-content">
+              <h3>직업훈련기관 교육행정</h3>
+              <p>
+                HRD-Net, 훈련생 관리, 평가 및 심사,
+                현장점검 대응 등 교육 운영 전반을 담당했습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="year">약 4년</div>
+            <div class="timeline-content">
+              <h3>뮤지컬·무대분장 실무</h3>
+              <p>
+                공연 현장에서 출연자와 제작진의 요구를 파악하고
+                제한된 시간 안에 결과물을 완성했습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">SKILLS</div>
+        <h2 class="section-title">보유 역량</h2>
+
+        <div class="skills">
+          <span class="skill">교육과정 운영</span>
+          <span class="skill">HRD-Net</span>
+          <span class="skill">훈련생 관리</span>
+          <span class="skill">평가 준비</span>
+          <span class="skill">현장점검 대응</span>
+          <span class="skill">문서 작성</span>
+          <span class="skill">일정 관리</span>
+          <span class="skill">코칭심리</span>
+          <span class="skill">평생교육</span>
+          <span class="skill">진로교육</span>
+          <span class="skill">그림책 교육</span>
+          <span class="skill">콘텐츠 기획</span>
+          <span class="skill">생성형 AI</span>
+          <span class="skill">인스타그램 운영</span>
+          <span class="skill">평생교육사</span>
+          <span class="skill">사회복지사</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="white-section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>함께 배우고 성장할<br>기회를 기다립니다.</h2>
+
+          <p>
+            교육 운영, 행정, 강의, 콘텐츠 제작과 관련된
+            제안이나 협업 문의를 환영합니다.
+          </p>
+
+          <div class="contact-list">
+            <a class="contact-link" href="mailto:your-email@example.com">
+              이메일
+            </a>
+
+            <a
+              class="contact-link"
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              인스타그램
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> 정유진. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+"""
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+
+print(f"Created: {path}")
